@@ -1,6 +1,9 @@
-from pathlib import Path
 import os
+from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
@@ -18,7 +21,7 @@ def hitl_enabled() -> bool:
 def get_work_dir() -> Path:
     override = os.getenv("WORK_DIR","").strip()
     if override:
-        return Path(override).expanduser().resolve()
+        return Path(override).expanduser().resolve() # ~/Development/AgCamp/workspace --> /Users/username/Development/AgCamp/workspace
     return DEFAULT_WORK_DIR.resolve()
     
 print(DEFAULT_WORK_DIR.resolve())
